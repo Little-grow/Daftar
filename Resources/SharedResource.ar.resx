@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="0" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  
+  <data name="Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="People" xml:space="preserve"><value>الأشخاص</value></data>
+  <data name="Add Transaction" xml:space="preserve"><value>إضافة معاملة</value></data>
+  <data name="Add Person" xml:space="preserve"><value>إضافة شخص</value></data>
+  <data name="Edit Person" xml:space="preserve"><value>تعديل الشخص</value></data>
+  <data name="Edit Transaction" xml:space="preserve"><value>تعديل المعاملة</value></data>
+  <data name="Delete Person" xml:space="preserve"><value>حذف الشخص</value></data>
+  <data name="Delete Transaction" xml:space="preserve"><value>حذف المعاملة</value></data>
+  <data name="Reports" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Total People" xml:space="preserve"><value>إجمالي الأشخاص</value></data>
+  <data name="Owed to Me" xml:space="preserve"><value>مستحق لي</value></data>
+  <data name="I Owe Others" xml:space="preserve"><value>مستحق عليّ</value></data>
+  <data name="Net Balance" xml:space="preserve"><value>صافي الرصيد</value></data>
+  <data name="Top Debtors (Owe Me)" xml:space="preserve"><value>أكبر المدينين (يدينون لي)</value></data>
+  <data name="Top Creditors (I Owe)" xml:space="preserve"><value>أكبر الدائنين (أدين لهم)</value></data>
+  <data name="No outstanding debtors." xml:space="preserve"><value>لا يوجد مدينين مستحقين.</value></data>
+  <data name="You don't owe anyone right now." xml:space="preserve"><value>لا تدين لأي شخص حالياً.</value></data>
+  <data name="Owes Me" xml:space="preserve"><value>يدين لي</value></data>
+  <data name="I Owe Them" xml:space="preserve"><value>أدين له</value></data>
+  <data name="Settled" xml:space="preserve"><value>تمت التسوية</value></data>
+  <data name="Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Phone" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="Balance" xml:space="preserve"><value>الرصيد</value></data>
+  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Search by name…" xml:space="preserve"><value>البحث بالاسم...</value></data>
+  <data name="No people found." xml:space="preserve"><value>لم يتم العثور على أشخاص.</value></data>
+  <data name="Add your first contact." xml:space="preserve"><value>أضف جهة اتصالك الأولى.</value></data>
+  <data name="Full Name" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Phone Number" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="Notes" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="Member Since" xml:space="preserve"><value>عضو منذ</value></data>
+  <data name="Transaction History" xml:space="preserve"><value>سجل المعاملات</value></data>
+  <data name="entries" xml:space="preserve"><value>معاملات</value></data>
+  <data name="No transactions yet." xml:space="preserve"><value>لا توجد معاملات بعد.</value></data>
+  <data name="Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Description" xml:space="preserve"><value>الوصف</value></data>
+  <data name="Amount" xml:space="preserve"><value>المبلغ</value></data>
+  <data name="Confirm Delete" xml:space="preserve"><value>تأكيد الحذف</value></data>
+  <data name="Confirm Delete Transaction" xml:space="preserve"><value>تأكيد حذف المعاملة</value></data>
+  <data name="Are you sure you want to delete &lt;strong&gt;{0}&lt;/strong&gt;?" xml:space="preserve"><value>هل أنت متأكد من رغبتك في حذف &lt;strong&gt;{0}&lt;/strong&gt;؟</value></data>
+  <data name="Are you sure you want to delete this transaction?" xml:space="preserve"><value>هل أنت متأكد من رغبتك في حذف هذه المعاملة؟</value></data>
+  <data name="This will permanently delete the person and all their transactions." xml:space="preserve"><value>سيؤدي هذا إلى حذف الشخص وجميع معاملاته بشكل دائم.</value></data>
+  <data name="Current balance:" xml:space="preserve"><value>الرصيد الحالي:</value></data>
+  <data name="Yes, Delete" xml:space="preserve"><value>نعم، احذف</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Save Changes" xml:space="preserve"><value>حفظ التغييرات</value></data>
+  <data name="Save Transaction" xml:space="preserve"><value>حفظ المعاملة</value></data>
+  <data name="Person" xml:space="preserve"><value>الشخص</value></data>
+  <data name="— Select a person —" xml:space="preserve"><value>— اختر شخصاً —</value></data>
+  <data name="Transaction Type" xml:space="preserve"><value>نوع المعاملة</value></data>
+  <data name="— Select type —" xml:space="preserve"><value>— اختر النوع —</value></data>
+  <data name="What's this for?" xml:space="preserve"><value>ما هو سبب المعاملة؟</value></data>
+  <data name="Any notes about this person…" xml:space="preserve"><value>أي ملاحظات حول هذا الشخص...</value></data>
+  <data name="Outstanding Debts" xml:space="preserve"><value>الديون المستحقة</value></data>
+  <data name="Outstanding Liabilities" xml:space="preserve"><value>الالتزامات المستحقة</value></data>
+  <data name="Nobody owes you money right now." xml:space="preserve"><value>لا أحد يدين لك بالمال حالياً.</value></data>
+  <data name="You don't owe anyone money right now." xml:space="preserve"><value>أنت لا تدين لأحد بالمال حالياً.</value></data>
+  <data name="Amount Owed" xml:space="preserve"><value>المبلغ المستحق</value></data>
+  <data name="Amount I Owe" xml:space="preserve"><value>المبلغ الذي أدينه</value></data>
+  <data name="Total" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="EGP" xml:space="preserve"><value>ج.م</value></data>
+  <data name="Name is required." xml:space="preserve"><value>الاسم مطلوب.</value></data>
+  <data name="Name cannot exceed 100 characters." xml:space="preserve"><value>لا يمكن أن يتجاوز الاسم 100 حرف.</value></data>
+  <data name="Invalid phone number." xml:space="preserve"><value>رقم الهاتف غير صالح.</value></data>
+  <data name="Notes cannot exceed 500 characters." xml:space="preserve"><value>لا يمكن أن تتجاوز الملاحظات 500 حرف.</value></data>
+  <data name="Amount must be greater than 0." xml:space="preserve"><value>يجب أن يكون المبلغ أكبر من 0.</value></data>
+  <data name="Description cannot exceed 300 characters." xml:space="preserve"><value>لا يمكن أن يتجاوز الوصف 300 حرف.</value></data>
+  <data name="{0} added successfully." xml:space="preserve"><value>تمت إضافة {0} بنجاح.</value></data>
+  <data name="{0} updated successfully." xml:space="preserve"><value>تم تحديث {0} بنجاح.</value></data>
+  <data name="{0} deleted." xml:space="preserve"><value>تم حذف {0}.</value></data>
+  <data name="Transaction added successfully." xml:space="preserve"><value>تمت إضافة المعاملة بنجاح.</value></data>
+  <data name="Transaction updated." xml:space="preserve"><value>تم تحديث المعاملة.</value></data>
+  <data name="Transaction deleted." xml:space="preserve"><value>تم حذف المعاملة.</value></data>
+  <data name="Give" xml:space="preserve"><value>إعطاء (مستحق لي)</value></data>
+  <data name="Take" xml:space="preserve"><value>أخذ (أدين له)</value></data>
+  <data name="Give hint" xml:space="preserve"><value>✅ &lt;strong&gt;إعطاء&lt;/strong&gt; — لقد أعطيت مالاً لهذا الشخص. يزيد رصيده (يدين لك بمزيد من المال).</value></data>
+  <data name="Take hint" xml:space="preserve"><value>🔴 &lt;strong&gt;أخذ&lt;/strong&gt; — لقد أخذت مالاً من هذا الشخص. يقل الرصيد (أنت تدين له).</value></data>
+  <data name="Please select a person or enter a new name." xml:space="preserve"><value>يرجى اختيار شخص أو إدخال اسم جديد.</value></data>
+  <data name="Or enter new person's name" xml:space="preserve"><value>أو أدخل اسم شخص جديد</value></data>
+</root>

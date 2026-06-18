@@ -1,0 +1,32 @@
+@model PersonSummaryViewModel
+@{
+    ViewData["Title"] = Localizer["Delete Person"].Value;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger border-0 shadow-sm">
+            <div class="card-header bg-danger text-white fw-semibold">
+                <i class="bi bi-exclamation-triangle me-2"></i>@Localizer["Confirm Delete"]
+            </div>
+            <div class="card-body">
+                <p class="mb-2">@Localizer["Are you sure you want to delete"] <strong>@Model.Name</strong>?</p>
+                <p class="text-muted small mb-3">
+                    @Localizer["This will permanently delete the person and all their transactions."]
+                    @Localizer["Current balance:"] <span class="@(Model.Balance > 0 ? "text-success" : Model.Balance < 0 ? "text-danger" : "text-muted") fw-bold">@Model.Balance.ToString("N2")</span>
+                </p>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    @Html.AntiForgeryToken()
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>@Localizer["Yes, Delete"]
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+@model Transaction
+@{
+    ViewData["Title"] = Localizer["Delete Transaction"].Value;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-danger text-white fw-semibold">
+                <i class="bi bi-exclamation-triangle me-2"></i>@Localizer["Confirm Delete Transaction"]
+            </div>
+            <div class="card-body">
+                <p>@Localizer["Are you sure you want to delete this transaction?"]</p>
+                <table class="table table-bordered table-sm mb-4">
+                    <tr><th>@Localizer["Person"]</th><td>@Model.Person.Name</td></tr>
+                    <tr><th>@Localizer["Date"]</th><td>@Model.Date.ToString("dd MMM yyyy")</td></tr>
+                    <tr><th>@Localizer["Type"]</th><td>@Localizer[Model.Type.ToString()]</td></tr>
+                    <tr><th>@Localizer["Amount"]</th><td class="fw-bold">@Model.Amount.ToString("N2")</td></tr>
+                    <tr><th>@Localizer["Description"]</th><td>@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</td></tr>
+                </table>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    @Html.AntiForgeryToken()
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>@Localizer["Yes, Delete"]
+                        </button>
+                        <a asp-controller="People" asp-action="Details" asp-route-id="@Model.PersonId"
+                           class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

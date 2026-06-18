@@ -1,0 +1,132 @@
+@model ReportsViewModel
+@{
+    ViewData["Title"] = Localizer["Reports"].Value;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="bi bi-bar-chart-line me-2 text-secondary"></i>@Localizer["Reports"]</h2>
+</div>
+
+<div class="row g-4">
+
+    <!-- Outstanding Debts (People who owe me) -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-arrow-down-circle me-2"></i>@Localizer["Outstanding Debts"]</span>
+                <span class="badge bg-white text-success fw-bold fs-6">@Model.TotalDebtorsAmount.ToString("N2")</span>
+            </div>
+            <div class="card-body p-0">
+                @if (!Model.Debtors.Any())
+                {
+                    <p class="text-muted p-4 mb-0">
+                        <i class="bi bi-emoji-smile me-2"></i>@Localizer["Nobody owes you money right now."]
+                    </p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>@Localizer["Person"]</th>
+                                    <th class="text-end">@Localizer["Amount Owed"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ int i = 1; }
+                                @foreach (var p in Model.Debtors)
+                                {
+                                    <tr>
+                                        <td class="text-muted small">@(i++)</td>
+                                        <td>
+                                            <a asp-controller="People" asp-action="Details"
+                                               asp-route-id="@p.Id" class="text-decoration-none fw-semibold">
+                                                @p.Name
+                                            </a>
+                                            @if (!string.IsNullOrWhiteSpace(p.PhoneNumber))
+                                            {
+                                                <div class="text-muted small">@p.PhoneNumber</div>
+                                            }
+                                        </td>
+                                        <td class="text-end">
+                                            <span class="badge bg-success rounded-pill fs-6">@p.Balance.ToString("N2")</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot class="table-light">
+                                <tr>
+                                    <td colspan="2" class="fw-bold">@Localizer["Total"]</td>
+                                    <td class="text-end fw-bold text-success">@Model.TotalDebtorsAmount.ToString("N2")</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Outstanding Liabilities (I owe people) -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-arrow-up-circle me-2"></i>@Localizer["Outstanding Liabilities"]</span>
+                <span class="badge bg-white text-danger fw-bold fs-6">@Model.TotalCreditorsAmount.ToString("N2")</span>
+            </div>
+            <div class="card-body p-0">
+                @if (!Model.Creditors.Any())
+                {
+                    <p class="text-muted p-4 mb-0">
+                        <i class="bi bi-emoji-smile me-2"></i>@Localizer["You don't owe anyone money right now."]
+                    </p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>@Localizer["Person"]</th>
+                                    <th class="text-end">@Localizer["Amount I Owe"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ int j = 1; }
+                                @foreach (var p in Model.Creditors)
+                                {
+                                    <tr>
+                                        <td class="text-muted small">@(j++)</td>
+                                        <td>
+                                            <a asp-controller="People" asp-action="Details"
+                                               asp-route-id="@p.Id" class="text-decoration-none fw-semibold">
+                                                @p.Name
+                                            </a>
+                                            @if (!string.IsNullOrWhiteSpace(p.PhoneNumber))
+                                            {
+                                                <div class="text-muted small">@p.PhoneNumber</div>
+                                            }
+                                        </td>
+                                        <td class="text-end">
+                                            <span class="badge bg-danger rounded-pill fs-6">@p.AbsoluteBalance.ToString("N2")</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot class="table-light">
+                                <tr>
+                                    <td colspan="2" class="fw-bold">@Localizer["Total"]</td>
+                                    <td class="text-end fw-bold text-danger">@Model.TotalCreditorsAmount.ToString("N2")</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>

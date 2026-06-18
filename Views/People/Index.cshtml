@@ -1,0 +1,90 @@
+@model PersonListViewModel
+@{
+    ViewData["Title"] = "People";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="bi bi-people me-2 text-secondary"></i>@Localizer["People"]</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i>@Localizer["Add Person"]
+    </a>
+</div>
+
+<!-- Search -->
+<form method="get" class="mb-4">
+    <div class="input-group" style="max-width:400px">
+        <input type="text" name="search" value="@Model.SearchTerm"
+               class="form-control" placeholder="@Localizer["Search by name…"]" />
+        <button class="btn btn-outline-secondary" type="submit">
+            <i class="bi bi-search"></i>
+        </button>
+        @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+        {
+            <a asp-action="Index" class="btn btn-outline-danger"><i class="bi bi-x-lg"></i></a>
+        }
+    </div>
+</form>
+
+@if (!Model.People.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>
+        @Localizer["No people found."] <a asp-action="Create">@Localizer["Add your first contact."]</a>
+    </div>
+}
+else
+{
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Localizer["Name"]</th>
+                            <th>@Localizer["Phone"]</th>
+                            <th class="text-end">@Localizer["Balance"]</th>
+                            <th class="text-center">@Localizer["Status"]</th>
+                            <th class="text-center">@Localizer["Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var person in Model.People)
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@person.Id"
+                                       class="fw-semibold text-decoration-none">
+                                        <i class="bi bi-person-circle me-1 text-secondary"></i>@person.Name
+                                    </a>
+                                </td>
+                                <td class="text-muted">
+                                    @(string.IsNullOrWhiteSpace(person.PhoneNumber) ? "—" : person.PhoneNumber)
+                                </td>
+                                <td class="text-end fw-semibold @(person.Balance > 0 ? "text-success" : person.Balance < 0 ? "text-danger" : "text-muted")">
+                                    @person.Balance.ToString("N2")
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge @person.BadgeClass">@Localizer[person.Status]</span>
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="Details" asp-route-id="@person.Id"
+                                       class="btn btn-sm btn-outline-secondary me-1" title="@Localizer["View"]">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@person.Id"
+                                       class="btn btn-sm btn-outline-primary me-1" title="@Localizer["Edit"]">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@person.Id"
+                                       class="btn btn-sm btn-outline-danger" title="@Localizer["Delete"]">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
