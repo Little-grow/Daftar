@@ -27,8 +27,15 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 });
 
 builder.Services.AddDbContext<DaftarDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")
-                     ?? "Data Source=daftar.db"));
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    if (string.IsNullOrEmpty(connectionString))
+    {
+        var dbPath = Path.Combine(builder.Environment.ContentRootPath, "daftar.db");
+        connectionString = $"Data Source={dbPath}";
+    }
+    options.UseSqlite(connectionString);
+});
 
 builder.Services.AddScoped<IPersonService,      PersonService>();
 builder.Services.AddScoped<ITransactionService, TransactionService>();

@@ -1,0 +1,21 @@
+# Build folders
+bin/
+obj/
+
+# Databases
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE files
+.idea/
+.vs/
+.vscode/
+*.suo
+.DS_Store
